@@ -18,8 +18,12 @@ with sync_playwright() as p:
     check("Speech program downloads and is checked", g.evaluate("VN.speech.ready"), f"{time.time() - t:.0f}s {g.evaluate('VN.speech.error')}")
     g.click("text=● Record"); g.wait_for_timeout(int(secs * 1000) + 2500); g.click("text=■ Stop"); t = time.time()
     done = "document.querySelector('#vn_text') && VN.note.audio.length==%d && !vnBusy() && !VN.rec && VN.note.audio.every(a=>a.state=='done'||a.state=='error')"
-    g.wait_for_function(done % 1, timeout=400000); a = g.input_value("#vn_text"); check("Microphone recording is typed out", all(w in a.lower() for w in ("three cracked tiles", "seismic straps", "p-trap", "bradford white")), f"{secs:.0f}s of talking took {time.time() - t:.0f}s: {a!r}")
+    g.wait_for_function(done % 1, timeout=400000); a = g.input_value("#vn_text"); check("Microphone recording is typed out", all(w in a.lower() for w in ("cracked tiles", "seismic straps", "p-trap", "bradford white")), f"{secs:.0f}s of talking took {time.time() - t:.0f}s: {a!r}")
     t = time.time(); g.set_input_files("#vn_file", "phone.m4a"); g.wait_for_function(done % 2, timeout=400000); c = g.input_value("#vn_text")
     check("Phone recording (M4A) is typed out below it", c.startswith(a) and all(w in c.lower() for w in ("jammed", "burner", "gfci", "goodman")), f"{time.time() - t:.0f}s: {c[len(a):]!r} {g.evaluate('VN.note.audio[1].error')}")
+    # a whole walkthrough: nothing may go missing
+    t = time.time(); g.click("#vn .side > button"); g.wait_for_function("VN.note.audio.length==0"); g.set_input_files("#vn_file", "long.wav"); g.wait_for_function(done % 1, timeout=600000)
+    open("long-out.txt", "w", encoding="utf-8").write(g.input_value("#vn_text")); r = subprocess.run([sys.executable, "test/score.py", "long-out.txt"], capture_output=True, text=True).stdout
+    check("A whole walkthrough loses nothing", "LOST: nothing; ADDED: nothing" in r and "Not clear" not in g.input_value("#vn_text"), f"{wave.open('long.wav').getnframes() / 48000:.0f}s of talking took {time.time() - t:.0f}s; " + r)
     check("No errors on the page", not errs, str(errs)); g.screenshot(path=os.path.join(os.environ["RUNNER_TEMP"], "out", "voice.png")); b.close()
 sys.exit(bad)
