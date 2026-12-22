@@ -1,0 +1,7 @@
+PASS  Speech program downloads and is checked  1s 
+PASS  Microphone recording is typed out  15s of talking took 14s: 'Starting with the roof. There were three cracked tiles on the south side above the garage. The water heater is a Bradford White, 50 gallon, and there are no seismic straps. In the hall bathroom the P-trap is leaking.'
+PASS  Phone recording (M4A) is typed out below it  13s: '\n\nIn the kitchen the disposal was jammed. The left front burner did not light. The GFCI outlet did not trip. The furnace is a Goodman from 2012 and the filter was dirty.' 
+PASS  A whole walkthrough loses nothing  237s of talking took 149s; long-out.txt: 1.0% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('drywall', 'dry wall'), ('waterline', 'water line')]
+
+PASS  No errors on the page  []

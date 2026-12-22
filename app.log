@@ -1,0 +1,14 @@
+2026-12-22 10:48:38  start: Up to date
+Bridge Report Review version 1.12.0 is running at http://127.0.0.1:8766/  (close this window to stop it)
+Traceback (most recent call last):
+  File "C:\Users\runneradmin\AppData\Local\Bridge Inspector Assistant\app\hgreview\app.py", line 956, in do_POST
+    return self.send(200, libscan.fix(cfg["reports_dir"], pick))
+                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\runneradmin\AppData\Local\Bridge Inspector Assistant\app\hgreview\libscan.py", line 316, in fix
+    raise RuntimeError("Close HomeGauge first, then try again." if open_ else
+                       "Couldn't tell whether HomeGauge is closed, so nothing was changed. Restart the PC and try again.")
+RuntimeError: Close HomeGauge first, then try again.
+2026-12-22 10:49:03  start: Up to date
+Bridge Report Review version 1.12.0 is running at http://127.0.0.1:8766/  (close this window to stop it)
+2026-12-22 10:49:09  start: Up to date
+Bridge Report Review version 1.12.0 is running at http://127.0.0.1:8766/  (close this window to stop it)
