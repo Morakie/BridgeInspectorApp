@@ -7,6 +7,8 @@ function Shot($n) { Add-Type -AssemblyName System.Windows.Forms, System.Drawing;
 function Api($p, $body) { if ($body) { Invoke-RestMethod "http://127.0.0.1:8766$p" -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 60 } else { Invoke-RestMethod "http://127.0.0.1:8766$p" -TimeoutSec 60 } }
 function WaitApp { for ($i=0; $i -lt 60; $i++) { try { return Api '/api/config' } catch { Start-Sleep 1 } }; $null }
 
+# this branch's own update page, so a beta isn't "updated" back to the released version
+$env:BRIDGE_UPDATE_URL = "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_REF_NAME/update"
 # hide the test machine's own Python and Git: inspectors have neither
 $env:PATH = "$env:SystemRoot\system32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
 # a made-up HomeGauge in an odd place, known only from HomeGauge's own registry entry

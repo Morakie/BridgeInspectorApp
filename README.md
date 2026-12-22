@@ -20,6 +20,10 @@ The app opens by itself and walks you through the rest. You don't need an admini
 |---|---|
 | ![Choose your AI](pictures/ai.png) | ![Your HomeGauge](pictures/homegauge.png) |
 
+## Talk instead of typing
+
+Click **Voice notes** in the app to record yourself, or add recordings from your phone. The app types them out on your own PC. It's free, and nothing is sent anywhere.
+
 ## Good to know
 
 - You need Windows and HomeGauge on the same PC.

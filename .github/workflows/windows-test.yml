@@ -16,6 +16,13 @@ jobs:
       - name: Install and try the app
         shell: powershell
         run: powershell -ExecutionPolicy Bypass -File test/try.ps1
+      - name: Voice notes in Microsoft Edge
+        if: always()
+        shell: bash
+        run: |
+          pip install -q playwright imageio-ffmpeg
+          powershell -ExecutionPolicy Bypass -File test/speak.ps1
+          python test/voice_try.py | tee "$RUNNER_TEMP/out/voice.txt"
       - name: Save the outcome
         if: always()
         shell: bash
