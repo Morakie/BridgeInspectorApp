@@ -4,55 +4,35 @@ permissions: {contents: write}
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Get whisper.cpp
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          tag=$(curl -s -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest | python -c "import json,sys;print(json.load(sys.stdin)['tag_name'])")
-          git clone -q --depth 1 -b "$tag" https://github.com/ggml-org/whisper.cpp w
-          echo "whisper.cpp $tag $(git -C w rev-parse HEAD)" | tee "$RUNNER_TEMP/out/result.txt"
-      - name: Build
-        shell: bash
-        run: |
-          cmake -S w -B b -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF > cfg.log 2>&1 || { tail -40 cfg.log | tee -a "$RUNNER_TEMP/out/result.txt"; exit 1; }
-          cmake --build b --config Release -j 4 --target whisper-cli > build.log 2>&1 || { tail -60 build.log | tee -a "$RUNNER_TEMP/out/result.txt"; exit 1; }
-          # the CPU variants are loaded at run time, so they are separate targets
-          cmake --build b --config Release -j 4 >> build.log 2>&1 || tail -30 build.log
-          find b -name "*.dll" -o -name "whisper-cli.exe" | xargs ls -la | tee -a "$RUNNER_TEMP/out/result.txt"
-      - name: Pack
-        shell: powershell
-        run: |
-          $e="$env:RUNNER_TEMP\engine"; New-Item -ItemType Directory -Force $e | Out-Null
-          Get-ChildItem b -Recurse -Include whisper-cli.exe,whisper.dll,ggml*.dll | Copy-Item -Destination $e -Force
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
-          $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory | Sort-Object FullName | Select-Object -Last 1
-          foreach($f in 'msvcp140.dll','vcruntime140.dll','vcruntime140_1.dll'){ Copy-Item "$($crt.FullName)\$f" $e }
-          Copy-Item w\LICENSE "$e\LICENSE-whisper.cpp.txt"
-          Get-ChildItem $e | ForEach-Object { "$($_.Name) $($_.Length)" } | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP\out\pack.txt"
-          Compress-Archive "$e\*" "$env:RUNNER_TEMP\out\engine.zip" -Force
+      - uses: actions/checkout@v4
       - name: Try
-        shell: powershell
+        shell: bash
         run: |
-          $ErrorActionPreference='Continue'; $o="$env:RUNNER_TEMP\out"; $e="$env:RUNNER_TEMP\engine"
-          Add-Type -AssemblyName System.Speech
-          $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; $f=New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000,[System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen,[System.Speech.AudioFormat.AudioChannel]::Mono)
-          $t="Okay, this is the inspection on the two story house. On the roof there were three cracked tiles on the south side and the flashing was loose at the chimney. In the garage the door did not reverse. The water heater is a Bradford White, fifty gallon, and there are no seismic straps and no drain line on the pan. The T and P valve is fine. In the kitchen the disposal, which is an InSinkErator, was jammed. The hall bath sink has a leaking P trap. The G F C I outlet by the primary bathroom sink did not trip. The attic had about ten inches of blown in insulation. The stucco has hairline cracks and the soffit is damaged by the back patio. The A C condenser is a Goodman and it cooled fine."
-          $s.SetOutputToWaveFile("$o\t.wav",$f); 1..6 | % { $s.Speak($t) }; $s.SetOutputToNull()
-          $sec=((Get-Item "$o\t.wav").Length-44)/32000; "audio $sec s, cores $env:NUMBER_OF_PROCESSORS $((Get-CimInstance Win32_Processor).Name)" | Out-File -Append -Encoding utf8 "$o\trial.txt"
-          foreach($m in 'ggml-small.en-q5_1','ggml-base.en-q5_1'){
-            & curl.exe -sL -o "$env:RUNNER_TEMP\$m.bin" "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/$m.bin"
-            "$m $((Get-Item "$env:RUNNER_TEMP\$m.bin").Length) $((Get-FileHash "$env:RUNNER_TEMP\$m.bin").Hash)" | Out-File -Append -Encoding utf8 "$o\trial.txt"
-            $w=[Diagnostics.Stopwatch]::StartNew()
-            cmd /c "`"$e\whisper-cli.exe`" -m `"$env:RUNNER_TEMP\$m.bin`" -f `"$o\t.wav`" -nt -np -t 4 -otxt -of `"$o\$m`" --prompt `"Home inspection notes: GFCI, P-trap, T&P valve, InSinkErator, HVAC, soffit, fascia, stucco, seismic straps, Rinnai, Goodman.`" > `"$o\$m.log`" 2>&1"
-            "exit $LASTEXITCODE  $([int]$w.Elapsed.TotalSeconds) s" | Out-File -Append -Encoding utf8 "$o\trial.txt"
-          }
-          Remove-Item "$o\t.wav"
+          o="$RUNNER_TEMP/out"; mkdir -p "$o" e; exec > >(tee "$o/trial.txt") 2>&1
+          curl -sL -o e.zip "https://raw.githubusercontent.com/${{ github.repository }}/voice-result/engine.zip"; (cd e && 7z x -y ../e.zip >/dev/null)
+          H=https://huggingface.co; curl -sL -o m.bin $H/ggerganov/whisper.cpp/resolve/main/ggml-small.en-q5_1.bin; curl -sL -o v.bin $H/ggml-org/whisper-vad/resolve/main/ggml-silero-v5.1.2.bin; ls -la *.bin
+          cat > say.ps1 <<'P'
+          Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.GetInstalledVoices()|%{$_.VoiceInfo.Name}
+          $f=New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000,[System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen,[System.Speech.AudioFormat.AudioChannel]::Mono)
+          $k=0; foreach($v in ($s.GetInstalledVoices()|select -First 2)){ $s.SelectVoice($v.VoiceInfo.Name); $s.Rate=(1,2)[$k]; $s.SetOutputToWaveFile("$pwd\\v$k.wav",$f); $s.Speak((Get-Content script.txt -Raw)); $s.SetOutputToNull(); $k++ }
+          P
+          powershell -File say.ps1; ls -la v*.wav
+          P="Home inspection notes. GFCI, P-trap, T&P valve, InSinkErator, HVAC, condenser, soffit, fascia, stucco, caulking, seismic straps, hose bibb."
+          run(){ n=$1; shift; s=$(date +%s); ./e/whisper-cli.exe -m m.bin -t 4 -l en -otxt "$@" >"$n.log" 2>&1; echo "$n exit $? $(( $(date +%s)-s ))s"; }
+          for v in 0 1; do [ -f v$v.wav ] || continue
+            run A$v -f v$v.wav -of A$v --prompt "$P"; python score.py A$v.txt
+            run B$v -f v$v.wav -of B$v --prompt "$P" -mc 0; python score.py B$v.txt
+            run D$v -f v$v.wav -of D$v --prompt "$P" -sns --vad -vm v.bin; python score.py D$v.txt
+            mkdir -p c$v; a=(); for f in $(python split.py v$v.wav c$v | tr -d '\r' | tr '\\' '/'); do a+=(-f $f -of ${f%.wav}); done
+            run C$v "${a[@]}" --prompt "$P" -sns; cat c$v/*.txt > C$v.txt; python score.py C$v.txt; run E$v "${a[@]}" -sns; cat c$v/*.txt > E$v.txt; python score.py E$v.txt
+          done
+          cp ?[01].txt "$o"; true
       - name: Save
         if: always()
         shell: bash
         run: |
           cd "$RUNNER_TEMP/out"; git init -q; git config user.name test; git config user.email test@users.noreply.github.com
-          git checkout -q -b voice-result; git add -A; git commit -q --allow-empty -m result
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-result
+          git checkout -q -b voice-trial; git add -A; git commit -q --allow-empty -m result
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-trial
