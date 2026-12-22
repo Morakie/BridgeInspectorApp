@@ -1,0 +1,15 @@
+whisper.cpp v1.9.6 96ec4d9823e9d0211944172da35f9f29134af990
+-rwxr-xr-x 1 runneradmin 197121  727552 Dec 22 10:08 b/bin/Release/ggml-base.dll
+-rwxr-xr-x 1 runneradmin 197121 1021440 Dec 22 10:10 b/bin/Release/ggml-cpu-alderlake.dll
+-rwxr-xr-x 1 runneradmin 197121 1065472 Dec 22 10:10 b/bin/Release/ggml-cpu-cannonlake.dll
+-rwxr-xr-x 1 runneradmin 197121 1070080 Dec 22 10:10 b/bin/Release/ggml-cpu-cascadelake.dll
+-rwxr-xr-x 1 runneradmin 197121 1022976 Dec 22 10:10 b/bin/Release/ggml-cpu-haswell.dll
+-rwxr-xr-x 1 runneradmin 197121 1070080 Dec 22 10:10 b/bin/Release/ggml-cpu-icelake.dll
+-rwxr-xr-x 1 runneradmin 197121 1052672 Dec 22 10:10 b/bin/Release/ggml-cpu-sandybridge.dll
+-rwxr-xr-x 1 runneradmin 197121 1065472 Dec 22 10:10 b/bin/Release/ggml-cpu-skylakex.dll
+-rwxr-xr-x 1 runneradmin 197121  855040 Dec 22 10:10 b/bin/Release/ggml-cpu-sse42.dll
+-rwxr-xr-x 1 runneradmin 197121  860160 Dec 22 10:10 b/bin/Release/ggml-cpu-x64.dll
+-rwxr-xr-x 1 runneradmin 197121   62464 Dec 22 10:10 b/bin/Release/ggml.dll
+-rwxr-xr-x 1 runneradmin 197121  579072 Dec 22 10:11 b/bin/Release/parakeet.dll
+-rwxr-xr-x 1 runneradmin 197121  500736 Dec 22 10:11 b/bin/Release/whisper-cli.exe
+-rwxr-xr-x 1 runneradmin 197121 1315840 Dec 22 10:11 b/bin/Release/whisper.dll

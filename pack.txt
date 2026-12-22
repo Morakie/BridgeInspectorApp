@@ -1,0 +1,17 @@
+﻿ggml-base.dll 727552
+ggml-cpu-alderlake.dll 1021440
+ggml-cpu-cannonlake.dll 1065472
+ggml-cpu-cascadelake.dll 1070080
+ggml-cpu-haswell.dll 1022976
+ggml-cpu-icelake.dll 1070080
+ggml-cpu-sandybridge.dll 1052672
+ggml-cpu-skylakex.dll 1065472
+ggml-cpu-sse42.dll 855040
+ggml-cpu-x64.dll 860160
+ggml.dll 62464
+LICENSE-whisper.cpp.txt 1099
+msvcp140.dll 652136
+vcruntime140.dll 176488
+vcruntime140_1.dll 50544
+whisper-cli.exe 500736
+whisper.dll 1315840
