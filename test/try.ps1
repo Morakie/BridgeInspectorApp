@@ -31,7 +31,7 @@ Remove-Item -Recurse -Force $dl
 Start-Process $lnk; $c = WaitApp
 Check 'App starts from the icon' ($null -ne $c) "version $($c.version)"
 Check 'Inspector edition' ($c.role -eq 'inspector')
-Check 'Finds the HomeGauge folder' ($c.reports_count -eq 1 -or (Api '/api/find_reports' '{"dir":""}').count -eq 1) $c.reports_dir
+Check 'Finds the HomeGauge folder' ($c.reports_count -eq 1 -and $c.reports_dir -eq "$hg\Reports") $c.reports_dir
 $st = Get-Content "$home_\app\update-status.json" -Raw; Check 'Update check reaches the public page' ($st -match '"ok": true') $st
 Start-Sleep 12; Shot 'wizard'
 Api '/api/config' '{"reviewer_name":"Test","use_claude":false}' | Out-Null
