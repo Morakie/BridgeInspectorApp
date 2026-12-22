@@ -1,0 +1,26 @@
+name: Windows test
+# Installs the download on a clean Windows PC the way an inspector would, starts it from the desktop icon and tries it on a
+# made-up HomeGauge folder. The outcome goes to the "test-results" branch.
+on:
+  push:
+    branches: [main, beta]
+    paths: ["BridgeInspectorAssistant.zip", "update/**", "test/**", ".github/**"]
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and try the app
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File test/try.ps1
+      - name: Save the outcome
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"; cd "$RUNNER_TEMP/out"
+          git init -q; git config user.name test; git config user.email test@users.noreply.github.com
+          git checkout -q -b test-results; git add -A; git commit -q --allow-empty -m "Test of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-results

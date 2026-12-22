@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template><colHead><collName>x</collName><colsName>IN</colsName></colHead><colHead><collName>x</collName><colsName>NI</colsName></colHead><colHead><collName>x</collName><colsName>NP</colsName></colHead><colHead><collName>x</collName><colsName>RR</colsName></colHead><colHead><collName>x</collName><colsName>X</colsName></colHead><sec name="SA"><secIIID>II-A</secIIID></sec><sec name="SB"><secIIID>II-B</secIIID></sec><sec name="SC"><secIIID>II-C</secIIID></sec><ii id="II-A"><iiText>ROOF COVERINGS</iiText><iiCID>C-A</iiCID></ii><ii id="II-B"><iiText>GUTTERS</iiText><iiCID>C-B</iiCID></ii><ii id="II-C"><iiText>DOORS</iiText><iiCID>C-C</iiCID></ii><com id="C-A">
+<comName>nA</comName>
+<comText>&lt;P&gt;The roof had &lt;b&gt;wear &amp;amp; tear&lt;/b&gt; with debris build up.&amp;#160; We recommend it be serviced.&lt;/P&gt;</comText></com><com id="C-B">
+<comName>nB</comName>
+<comText>The gutters were loose at the recieving end and need to be secured to the fascia.</comText></com><com id="C-C">
+<comName>nC</comName>
+<comText>The door is a self closing door.</comText></com></template>
