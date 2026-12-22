@@ -1,0 +1,36 @@
+-rw-r--r-- 1 runneradmin 197121 190098681 Dec 22 10:15 m.bin
+-rw-r--r-- 1 runneradmin 197121    885098 Dec 22 10:15 v.bin
+Microsoft David Desktop
+Microsoft Zira Desktop
+-rw-r--r-- 1 runneradmin 197121 6589508 Dec 22 10:15 v0.wav
+-rw-r--r-- 1 runneradmin 197121 5827886 Dec 22 10:15 v1.wav
+A0 exit 0 124s
+A0.txt: 1.8% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('cracked', 'crack'), ('bibb', 'bib'), ('pan', 'pen'), ('tapped', 'tap'), ('drywall', 'dry wall'), ('cracked', 'crack'), ('waterline', 'water line')]
+B0 exit 0 110s
+B0.txt: 1.8% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('story', 'storey'), ('bibb', 'bib'), ('pan', 'pen'), ('tapped', 'tap'), ('p', 'pee'), ('drywall', 'dry wall'), ('waterline', 'water line')]
+D0 exit 0 116s
+D0.txt: 1.3% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('pan', 'pen'), ('tapped', 'tap'), ('drywall', 'dry wall'), ('waterline', 'water line')]
+C0 exit 0 137s
+C0.txt: 1.1% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('bibb', 'bib'), ('tapped', 'tap'), ('cracked', 'crack'), ('waterline', 'water line')]
+E0 exit 0 273s
+E0.txt: 1.8% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('story', 'storey'), ('bibb', 'bib'), ('softball', 'soft ball'), ('pan', 'pen'), ('tapped', 'tap'), ('cracked', 'crack'), ('waterline', 'water line')]
+A1 exit 0 118s
+A1.txt: 1.5% of words differ; LOST: nothing; ADDED: nothing
+    [('okay', 'ok'), ('walk through', 'walkthrough'), ('story', 'storey'), ('bibb', 'bib'), ('drywall', 'dry wall'), ('waterline', 'water line')]
+B1 exit 0 107s
+B1.txt: 1.6% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('story', 'storey'), ('bibb', 'bib'), ('p', 'pea'), ('drywall', 'dry wall'), ('smoke', 'pump'), ('waterline', 'water line')]
+D1 exit 0 107s
+D1.txt: 1.5% of words differ; LOST: nothing; ADDED: nothing
+    [('okay', 'ok'), ('walk through', 'walkthrough'), ('knockout', 'knock out'), ('drywall', 'dry wall'), ('waterline', 'water line')]
+C1 exit 0 104s
+C1.txt: 1.1% of words differ; LOST: nothing; ADDED: nothing
+    [('walk through', 'walkthrough'), ('bibb', 'bib'), ('drywall', 'dry wall'), ('waterline', 'water line')]
+E1 exit 0 111s
+E1.txt: 1.5% of words differ; LOST: nothing; ADDED: nothing
+    [('okay', 'ok'), ('walk through', 'walkthrough'), ('bibb', 'bib'), ('p', 'pea'), ('drywall', 'dry wall'), ('waterline', 'water line')]
